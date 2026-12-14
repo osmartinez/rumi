@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rumi español · Sala online</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Rumi español</h1><small class="subtitle">Dos barajas · 13 cartas · Una mesa compartida</small></div>
+    <div class="controls header-actions">
+      <span class="connection" id="connection" role="status">Conectando…</span>
+      <button id="copyLink">Compartir enlace</button>
+      <button id="openMenu" class="icon-button" aria-label="Opciones de partida" aria-haspopup="dialog" hidden>☰</button>
+    </div>
+  </header>
+  <p id="error" class="error" role="alert" hidden></p>
+  <section id="login" class="panel lobby">
+    <h2>Entrar en la sala</h2>
+    <form id="joinForm">
+      <label>Tu nombre<input id="playerName" maxlength="24" required autocomplete="nickname" placeholder="Nombre"></label>
+      <label>PIN (si existe)<input id="pin" type="password" maxlength="100" autocomplete="off" placeholder="Opcional"></label>
+      <button class="primary" type="submit">Entrar</button>
+    </form>
+  </section>
+  <section id="room" hidden>
+    <section class="panel lobby" id="lobby" hidden>
+      <h2>Sala única · 2 a 4 jugadores</h2>
+      <p class="muted">Comparte este enlace con tus amigos o añade jugadores de IA.</p>
+      <div class="opponents" id="seats"></div>
+      <div class="controls" id="hostControls"><button id="addBot">Añadir IA</button><button class="primary" id="start">Empezar partida</button></div>
+      <small id="lobbyInfo"></small>
+    </section>
+    <section id="game" hidden>
+      <section class="opponents" id="opponents" aria-label="Rivales"></section>
+      <section class="table" aria-label="Mesa de juego">
+        <div class="tabletop">
+          <div class="turn-info"><div class="turn" id="turn" role="status"></div><small id="phase"></small></div>
+          <div class="piles" id="piles"></div>
+        </div>
+        <div class="table-scroll" id="tableScroll" tabindex="0" aria-label="Combinaciones de la mesa">
+          <div class="groups" id="groups"></div>
+          <div class="closed-groups" id="closedGroups" hidden></div>
+        </div>
+      </section>
+      <section class="panel hand">
+        <div class="hand-heading"><h2 id="handTitle">Tu mano</h2><span id="status" class="status" role="status" aria-live="polite"></span></div>
+        <div class="cards" id="hand" aria-label="Cartas de tu mano"></div>
+        <div class="actions"><button class="primary" id="meld">Bajar</button><button id="discard">Descartar</button><button id="clear" aria-label="Deseleccionar cartas">Limpiar</button></div>
+      </section>
+    </section>
+  </section>
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <div class="dialog-heading"><h2 id="settingsTitle">Opciones de partida</h2><button id="closeMenu" class="icon-button" aria-label="Cerrar opciones">✕</button></div>
+    <h3>Vista de las cartas</h3>
+    <div class="controls" role="group" aria-label="Vista de las cartas"><button id="viewSimple" aria-pressed="true">Simple</button><button id="viewReal" aria-pressed="false">Real</button></div>
+    <h3>Ordenar mano</h3>
+    <div class="controls"><button id="sortRank" aria-pressed="true">Por número ↓</button><button id="sortSuit" aria-pressed="false">Por palo</button></div>
+    <h3>Partida</h3>
+    <div class="controls"><button id="shareGame">Compartir enlace</button><button id="backLobby">Volver a la sala</button></div>
+    <details><summary>Historial de jugadas</summary><div class="log" id="log" aria-label="Historial"></div></details>
+    <details><summary>Reglas y ayudas</summary><p class="notice">As bajo · 4 comodines · Sin mínimo de apertura. Roba, forma tríos o escaleras, añade cartas y descarta. Al sustituir un comodín debes volver a jugarlo antes de descartar. Los cuartetos completos sin comodines se cierran. El borde azul identifica la última carta robada. Gana quien se queda sin cartas.</p><p class="notice">Toca las cartas de tu mano y después Bajar o el botón de la combinación. También puedes tocar un comodín sustituible. Las combinaciones cerradas aparecen resumidas por su número.</p></details>
+    <p class="notice">Baraja de póker español (Rabino): A–10, J, Q, K. Vista simple con emojis o real con ilustraciones adaptadas.</p>
+  </dialog>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
